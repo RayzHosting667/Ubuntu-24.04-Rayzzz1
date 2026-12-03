@@ -1,0 +1,40 @@
+{
+  "name": "RafzHost Ubuntu SSH",
+  "description": "Ubuntu 24.04 SSH + Node LTS + PM2. Set ROOT_PASSWORD. Paid plan recommended (trial often restricted by Railway).",
+  "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
+  "services": {
+    "rafzhost": {
+      "name": "rafzhost-ubuntu-ssh",
+      "source": {
+        "repo": "Rafflie-CH/rafzhost-ubuntu-ssh"
+      },
+      "variables": {
+        "ROOT_PASSWORD": {
+          "isOptional": false,
+          "description": "Root password (required for SSH login)"
+        },
+        "HOSTNAME": {
+          "isOptional": true,
+          "description": "Optional custom hostname"
+        },
+        "SSH_USERNAME": {
+          "isOptional": true,
+          "description": "Optional secondary user (NOT root). Needs SSH_PASSWORD."
+        },
+        "SSH_PASSWORD": {
+          "isOptional": true,
+          "description": "Password for secondary user"
+        },
+        "AUTHORIZED_KEYS": {
+          "isOptional": true,
+          "description": "SSH public key(s) for root"
+        }
+      },
+      "networking": {
+        "tcpProxies": {
+          "22": {}
+        }
+      }
+    }
+  }
+}
