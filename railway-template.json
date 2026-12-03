@@ -8,7 +8,7 @@
     "rayzhost": {
       "name": "RayzHost-Ubuntu",
       "source": {
-        "repo": "iyanmmk/Ubuntu-24.04-Rayzzz"
+        "repo": "RayzHosting667/Ubuntu-24.04-Rayzzz1"
       },
       "variables": {
         "ROOT_PASSWORD": {
