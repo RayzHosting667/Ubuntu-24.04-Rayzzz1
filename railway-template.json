@@ -1,0 +1,33 @@
+{
+  "$schema": "https://railway.app/railway.schema.json",
+  "name": "RayzHost Ubuntu SSH",
+  "description": "Ubuntu 24.04 with OpenSSH, Node.js LTS and PM2. Set ROOT_PASSWORD before connecting.",
+  "image": "https://img101.pixhost.cc/images/77/546441106_skyzopedia.jpg",
+  "services": {
+    "rayzhost": {
+      "name": "RayzHost-Ubuntu",
+      "source": {
+        "repo": "iyanmmk/Ubuntu-24.04-Rayzzz"
+      },
+      "variables": {
+        "ROOT_PASSWORD": {
+          "isOptional": true,
+          "description": "Optional. Leave empty to auto-generate one ByRayz- password shared by root and the optional SSH user. Check Railway deploy logs."
+        },
+        "SSH_USERNAME": {
+          "isOptional": true,
+          "description": "Optional secondary SSH username. Its password will be exactly the same as the root password."
+        },
+        "AUTHORIZED_KEYS": {
+          "isOptional": true,
+          "description": "Optional SSH public key(s) for root, one per line."
+        }
+      },
+      "networking": {
+        "tcpProxies": {
+          "22": {}
+        }
+      }
+    }
+  }
+}
